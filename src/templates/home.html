@@ -1,14 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Home Page{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-
-<body>
+{% block content %}
+<div class="container mt-3">
     <h1>Home Page</h1>
     <a href="{{url_for('index')}}">Job Application Page</a>
-</body>
 
-</html>
+    <h4 class="mb-3 mt-5">Applicants</h4>
+
+    <ul class="list-group">
+        {% for applicant in applicants %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div class="inline-block">
+                <b>Name:</b><span>&nbsp;</span>{{applicant.first_name}} {{applicant.last_name}}</span>,
+                <b>E-mail:</b><span>&nbsp;{{applicant.email}}</span>
+                <br>
+                <b>Date:</b><span>&nbsp;{{applicant.date}}</span>
+                <b>Occupation:</b><span>&nbsp;{{applicant.occupation}}</span>
+            </div>
+            <div>
+                <button class="btn btn-secondary">Edit</button>
+                <button class="btn btn-danger">Delete</button>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

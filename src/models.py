@@ -8,8 +8,8 @@ class Base(DeclarativeBase):
     pass
 
 
-class Candidate(Base):
-    __tablename__ = "candidates"
+class Applicant(Base):
+    __tablename__ = "applicants"
 
     id: Mapped[int] = mapped_column(
         primary_key=True
